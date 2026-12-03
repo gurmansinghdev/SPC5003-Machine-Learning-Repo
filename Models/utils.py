@@ -44,3 +44,33 @@ def plot_loss(train_losses, val_losses, title):
     plt.grid(alpha=0.3)
     plt.tight_layout()
     plt.show()
+
+# Calculate a confusion matrix for binary classification
+def confusion_matrix(y, predictions):
+    tn = np.sum((y == 0) & (predictions == 0))
+    fp = np.sum((y == 0) & (predictions == 1))
+    fn = np.sum((y == 1) & (predictions == 0))
+    tp = np.sum((y == 1) & (predictions == 1))
+
+    return np.array([[tn, fp], [fn, tp]])
+
+
+# Visualise the confusion matrix
+def plot_confusion_matrix(matrix, labels):
+    plt.figure(figsize=(5, 4))
+    plt.imshow(matrix, cmap="Blues")
+    plt.colorbar()
+
+    for i in range(matrix.shape[0]):
+        for j in range(matrix.shape[1]):
+            plt.text(j, i, matrix[i, j], ha="center", va="center",
+                     color="white" if matrix[i, j] > matrix.max() / 2
+                     else "black")
+
+    plt.xticks(range(len(labels)), labels)
+    plt.yticks(range(len(labels)), labels)
+    plt.xlabel("Predicted class")
+    plt.ylabel("Actual class")
+    plt.title("Confusion Matrix")
+    plt.tight_layout()
+    plt.show()
