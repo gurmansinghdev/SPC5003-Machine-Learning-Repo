@@ -18,6 +18,9 @@ def split_data(X, y, train_ratio=0.7, val_ratio=0.15, seed=42):
         X[val_idx], y[val_idx],
         X[test_idx], y[test_idx]
     )
+# Sigmoid activation function
+def sigmoid(z):
+    return 1 / (1 + np.exp(-np.clip(z, -500, 500)))
 # Standardise features using training data statistics
 def normalise_data(X_train, X_val, X_test):
     mean = np.mean(X_train, axis=0)
@@ -74,3 +77,19 @@ def plot_confusion_matrix(matrix, labels):
     plt.title("Confusion Matrix")
     plt.tight_layout()
     plt.show()
+
+# Rectified linear unit activation
+def relu(z):
+    return np.maximum(0, z)
+
+
+# Derivative of ReLU
+def relu_derivative(z):
+    return (z > 0).astype(float)
+
+# Binary cross-entropy cost function
+def binary_cross_entropy(y, y_pred):
+    y_pred = np.clip(y_pred, 1e-10, 1 - 1e-10)
+
+    return -np.mean(y * np.log(y_pred) +
+                    (1 - y) * np.log(1 - y_pred))
